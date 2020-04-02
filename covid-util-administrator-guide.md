@@ -140,15 +140,15 @@ As you can see above, this returns a UUID for that user upload area. **The UUID 
 Both users and administrators can view the contents of a selected upload area using the `list` command. This can be done as follows:
 
 ```
-$ covid-util select 72ca5e3f-dacf-427a-a8a4-ecf15789006d
-Selected 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+$ covid-util select c31944a3-483f-47e7-862d-20085a539f51
+Selected c31944a3-483f-47e7-862d-20085a539f51
 $ covid-util list 
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R2.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R1.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R2.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/dissociation protocol.pdf
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/enrichment protocol.pdf
+c31944a3-483f-47e7-862d-20085a539f51/sample1_R1.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/sample1_R2.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/sample2_R1.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/sample2_R2.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/dissociation protocol.pdf
+c31944a3-483f-47e7-862d-20085a539f51/enrichment protocol.pdf
 ```
 
 As an administrator, you can list all the covid upload areas. To do this use the `list` command with the `-b` flag, as below:
@@ -157,8 +157,8 @@ As an administrator, you can list all the covid upload areas. To do this use the
 $ covid-util list -b
 03b929c3-5e63-440d-9ab8-d48e160fd28c/ ux  muris-dataset-area 
 3cb83d50-2be9-4aad-a58f-a44970606f2c/ ux  rocket-lab-area
-c31944a3-483f-47e7-862d-20085a539f51/ ux  pi-micklem-area 
-e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  UPLOAD_AREA_NAME 
+c31944a3-483f-47e7-862d-20085a539f51/ ux  UPLOAD_AREA_NAME
+e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  pi-micklem-area
 4 items
 ```
 
@@ -173,11 +173,11 @@ Both administrators and users can delete files from an upload area. For a user t
 To delete individual files within a selected upload area use the following commands:
 
 ```
-covid-util select 72ca5e3f-dacf-427a-a8a4-ecf15789006d
-Selected 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+covid-util select c31944a3-483f-47e7-862d-20085a539f51/
+Selected c31944a3-483f-47e7-862d-20085a539f51/
 covid-util delete -f sample1_R1.fastq.gz
 Deleting...
-Deleting 72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz  Done.
+Deleting c31944a3-483f-47e7-862d-20085a539f51//sample1_R1.fastq.gz  Done.
 ```
 
 To delete all files within the selected area, specify the `-a` command as follows:
@@ -185,11 +185,11 @@ To delete all files within the selected area, specify the `-a` command as follow
 ```
 covid-util delete -a
 Deleting...
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R2.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R1.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R2.fastq.gz
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/dissociation protocol.pdf
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/enrichment protocol.pdf
+c31944a3-483f-47e7-862d-20085a539f51/sample1_R2.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/sample2_R1.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/sample2_R2.fastq.gz
+c31944a3-483f-47e7-862d-20085a539f51/dissociation protocol.pdf
+c31944a3-483f-47e7-862d-20085a539f51/enrichment protocol.pdf
 ```
 
 Administrators have the additional ability to delete an entire upload area, along with all its contents.
@@ -216,7 +216,7 @@ You may want to confirm the upload area has been deleted. To do this you can use
 $ covid-util list -b
 03b929c3-5e63-440d-9ab8-d48e160fd28c/ ux  muris-dataset-area 
 3cb83d50-2be9-4aad-a58f-a44970606f2c/ ux  rocket-lab-area
-c31944a3-483f-47e7-862d-20085a539f51/ ux  pi-micklem-area 
+e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  pi-micklem-area
 3 items
 ```
 
