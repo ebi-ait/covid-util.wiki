@@ -5,7 +5,7 @@
 
 This document is a guide for administrators. If you are a user please instead read the [[covid-util user guide]].
 
-# Prerequisites
+## Prerequisites
 To be able to use `covid-util` you will need:
 
 1. Python3 installed on your computer
@@ -74,8 +74,9 @@ pip3 install covid-util
 
 You can now continue with configuring the tool.
 
-# Configuration
-The first time you use the tool it will need to be configured. The configuration creates an AWS profile called `covid-util` that will give you the appropriate permissions to upload to your upload area. 
+## Configuration
+
+The first time you use the tool it will need to be configured. The configuration creates an AWS profile called `covid-util` that will give you administrator permissions to all functions of the tool. 
 
 To configure use the following command with the `AWS access key` and `AWS secret key` that you have obtained from another administrator.
 
@@ -91,13 +92,13 @@ Credentials saved.
 Valid credentials
 ```
 
-# Commands
-The commands below are only available to administrators. However, as an administrator you will also often want to perform user commands, such as listing the contents of an upload area or download its files. For these commands, please read the [[covid-util user guide]].
+## Actions
 
-## Create an upload area
-One of your chief tasks as an administrator will be to create upload areas that you can pass on to users who wish to upload data.
+### Create an upload area (administrators only)
 
-To create an upload area run the `create` command replacing UPLOAD_AREA_NAME with a name of your choice. This will create an upload area with upload (u) and delete (x) permissions for the user, by default (admin will always have full permissions).
+One of your main tasks as an administrator will be to create upload areas that you can provide to users who wish to upload data.
+
+To create an upload area run the `create` command replacing UPLOAD_AREA_NAME with a name that will help you remember the purpose of the area. This will create an upload area with upload (`u`) and file deletion (`x`) permissions for the user by default. You can also give a user download permissions by using the `d` flag. Administrators have full permissions for all areas that are created.
 
 ```
 covid-util create UPLOAD_AREA_NAME
@@ -120,7 +121,7 @@ covid-util create UPLOAD_AREA_NAME -p {u,ud,ux,udx}
                      upload, x for delete and d for download. Default is ux
 ```
 
-This would look something like this:
+This would look like this:
 
 ```
 $ covid-util create UPLOAD_AREA_NAME -p udx
@@ -128,14 +129,29 @@ Created upload area with UUID c31944a3-483f-47e7-862d-20085a539f51 and
 name UPLOAD_AREA_NAME
 ```
 
-As you can see above, this returns a UUID for that user upload area. **The UUID is used to uniquely identify the area and is the ID that you now need to send to the user.** The name is just for tracking purposes as different upload areas can have the same name.
+As you can see above, this returns a UUID for that user upload area. **The UUID is used to uniquely identify the area and is the ID that you now need to send to the user.** The upload area name is a human readable label for tracking purposes. 
 
 **Please note:**
 
-**The user will be able to upload, and in some cases download and delete data from any area for which they know the UUID. UUIDs are impossible to guess, so as long as a particular area's UUID is not widely distributed it will be secure. However, it also means that if the user does pass that upload area UUID on to somebody else, that second user will also be able to upload/download/delete from that area as long as they also know the user access credentials.**
+**Depending on the permissions set up for a particular upload area, any user will be able to upload, download and delete data from any area for which they know the UUID. UUIDs are impossible to guess, so as long as a particular area's UUID is not widely distributed it will be secure. It also means that if the user does pass that upload area UUID on to somebody else, that second user will also be able to upload/download/delete from that area as long as they also know the user access credentials.**
 
-## List all upload areas
-You may want to list all the covid upload areas. To do this you can use a switch on the list command, as below:
+## Listing files and created upload areas
+
+Both users and administrators can view the contents of a selected upload area using the `list` command. This can be done as follows:
+
+```
+$ covid-util select 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+Selected 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+$ covid-util list 
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R2.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R1.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R2.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/dissociation protocol.pdf
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/enrichment protocol.pdf
+```
+
+As an administrator, you can list all the covid upload areas. To do this use the `list` command with the `-b` flag, as below:
 
 ```
 $ covid-util list -b
@@ -146,16 +162,41 @@ e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  UPLOAD_AREA_NAME
 4 items
 ```
 
-As mentioned above ux refers to the permissions of the upload area for the user, which by default is upload (u) and delete (x).
+The second column in the output refers to what permissions all users have for that upload area. As mentioned above `ux` refers to upload (`u`) and file deletion (`x`) permissions.
 
-_Note that within the system itself currently the only human-readable way to identify an area is through its name. As an administrator team, you may want to keep a spreadsheet of further details noting the purpose of different upload areas. A future iteration of `covid-util` may be able to keep additional details_
+_Tip: the only human-readable way to identify an area is through its name. As an administrator team, you may want to keep a spreadsheet of further details noting the purpose of different upload areas._
 
-## Delete an upload area
-Once you're sure that an upload area is no longer required you will want to delete it. For example, when all uploaded files have successfully entered archives.
+## Deleting files and upload areas
 
-**Please take great care when executing a delete command. No backups are being kept for upload areas so when it's gone, it's gone!**
+Both administrators and users can delete files from an upload area. For a user to perform file deletions the upload area must have been created with `x` user permissions. Be careful and confident when performing deletions as there are no backups of uploaded data, making retrieval after deletion is not possible.
 
-To delete an area, select it and then run the delete command. For example,
+To delete individual files within a selected upload area use the following commands:
+
+```
+covid-util select 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+Selected 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+covid-util delete -f sample1_R1.fastq.gz
+Deleting...
+Deleting 72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz  Done.
+```
+
+To delete all files within the selected area, specify the `-a` command as follows:
+
+```
+covid-util delete -a
+Deleting...
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R2.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R1.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample2_R2.fastq.gz
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/dissociation protocol.pdf
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/enrichment protocol.pdf
+```
+
+Administrators have the additional ability to delete an entire upload area, along with all its contents.
+
+**Please take great care when deleting an entire upload area. No backups are being kept for upload areas so when it's gone, it's gone!**
+
+To delete an area, select it and then run the `delete` command with the `-d` flag. For example,
 
 ```
 $ covid-util select c31944a3-483f-47e7-862d-20085a539f51
@@ -167,7 +208,7 @@ Deleting...
 c31944a3-483f-47e7-862d-20085a539f51/
 ```
 
-You may want to confirm the upload area has been deleted. To do this you can use the list command, as below:
+You may want to confirm the upload area has been deleted. To do this you can use the `list` command with `-b` flag, as below:
 
 ```
 $ covid-util list -b
@@ -176,6 +217,11 @@ $ covid-util list -b
 c31944a3-483f-47e7-862d-20085a539f51/ ux  pi-micklem-area 
 3 items
 ```
-For more information about the select command please read the [[covid-util user guide]].
 
-**Please make every effort to delete upload areas that are no longer required. This is so that a) it's easier to see which areas are actually in use and b) to reduce storage costs. Hence, this is particularly important for upload areas that contain a large amount of data**
+**Please make every effort to delete upload areas that are no longer required.** 
+
+This is so that 
+1. it's easier to see which areas are actually in use and 
+1. to reduce storage costs 
+
+Hence, this is particularly important for upload areas that contain a large amount of data.
