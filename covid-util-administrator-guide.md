@@ -105,7 +105,7 @@ Credentials saved.
 Valid credentials
 ```
 
-In subsequent commands, this profile would need to be specified explicitly as by default the tool looks only for the default profile, `covid-util`.
+In subsequent commands, this profile would need to be specified explicitly, as by default the tool looks only for the default profile, `covid-util`.
 
 ```
 $ covid-util list -b
