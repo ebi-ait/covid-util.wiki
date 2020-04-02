@@ -196,7 +196,9 @@ Administrators have the additional ability to delete an entire upload area, alon
 
 **Please take great care when deleting an entire upload area. No backups are being kept for upload areas so when it's gone, it's gone!**
 
-To delete an area, select it and then run the `delete` command with the `-d` flag. For example,
+To delete an area, select it, then run the `delete` command with the `-d` flag. 
+
+For example,
 
 ```
 $ covid-util select c31944a3-483f-47e7-862d-20085a539f51
