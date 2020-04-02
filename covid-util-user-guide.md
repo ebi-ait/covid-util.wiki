@@ -214,6 +214,8 @@ $ covid-util list
 No item
 ```
 
-## Help!
+## Completing your upload
 
-If you have any issues with uploading files or using the covid-util tool, please email **TBD**
+Once all the files that you want to upload are contained in your upload area, please email **TBD** .
+
+If you have any issues with uploading files or using the covid-util tool, please also get in touch.
