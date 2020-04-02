@@ -76,7 +76,7 @@ You can now continue with configuring the tool.
 
 ## Configuration
 
-The first time you use the tool it will need to be configured. The configuration creates an AWS profile called `covid-util` that will give you administrator permissions to all functions of the tool. 
+The first time you use the tool it will need to be configured. By default, the configuration creates an AWS profile called `covid-util` that will give you permissions to use the various functions of the tool. The type of keys the tool is configured with determines permissions available, i.e. `user` or `administrator`.
 
 To configure use the following command with the `AWS access key` and `AWS secret key` that you have obtained from another administrator.
 
@@ -91,6 +91,34 @@ $ covid-util config AKIAI44QH8DHBEXAMPLE je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKE
 Credentials saved.
 Valid credentials
 ```
+
+### Configuring a custom named profile
+
+If you would like to control the name of the profile that is created during configuration, the flag `--profile` needs to be supplied while configuring.
+
+For example the following command would create a profile called `admin`:
+
+```
+$ covid-util config AKIAI44QH8DHBEXAMPLE je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY --profile admin
+Credentials saved.
+Valid credentials
+```
+
+In subsequent commands, this profile would need to be specified explicitly as by default the tool looks only for the default profile, `covid-util`.
+
+```
+$ covid-util list -b
+Profile 'covid-util' not found
+
+$ covid-util list -b --profile admin
+03b929c3-5e63-440d-9ab8-d48e160fd28c/ ux  muris-dataset-area 
+3cb83d50-2be9-4aad-a58f-a44970606f2c/ ux  rocket-lab-area
+c31944a3-483f-47e7-862d-20085a539f51/ ux  UPLOAD_AREA_NAME
+e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  pi-micklem-area
+4 items
+```
+
+This functionality is most useful in testing when an administrator wants to act as both a regular `user` and `administrator` within the same session.
 
 ## Actions
 
