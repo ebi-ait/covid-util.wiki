@@ -121,6 +121,10 @@ e91caaf0-9199-42c1-87cb-1ea5049309a7/ ux  pi-micklem-area
 
 This functionality is most useful in testing when an administrator wants to act as both a regular `user` and `administrator` within the same session.
 
+All currently configured AWS profiles can be viewed in your AWS config file which is usually saved at
+
+`~/.aws/config`
+
 ## Actions
 
 ### Create an upload area (administrators only)
