@@ -260,3 +260,22 @@ This is so that
 1. to reduce storage costs 
 
 Hence, this is particularly important for upload areas that contain a large amount of data.
+
+## Downloading files
+
+Administrators can download files from a selected upload area using the `download` command. Users are able to download from upload areas that were created with download permissions, i.e. with `d` specified.
+
+To download individual files from the area, use the `-f` flag
+
+```
+$ covid-util select 03b929c3-5e63-440d-9ab8-d48e160fd28c
+Selected 03b929c3-5e63-440d-9ab8-d48e160fd28c
+$ covid-util download -f sample1_R2.fastq.gz
+```
+
+To download all files from the selected area, use the `-a` flag
+
+```
+$ covid-util download -a
+```
+
