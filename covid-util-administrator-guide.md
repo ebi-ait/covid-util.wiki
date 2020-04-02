@@ -168,7 +168,7 @@ _Tip: the only human-readable way to identify an area is through its name. As an
 
 ## Deleting files and upload areas
 
-Both administrators and users can delete files from an upload area. For a user to perform file deletions the upload area must have been created with `x` user permissions. Be careful and confident when performing deletions as there are no backups of uploaded data, making retrieval after deletion is not possible.
+Both administrators and users can delete files from an upload area. For a user to perform file deletions the upload area must have been created with `x` user permissions. Be careful and confident when performing deletions as there are no backups of uploaded data, making retrieval after deletion impossible.
 
 To delete individual files within a selected upload area use the following commands:
 
