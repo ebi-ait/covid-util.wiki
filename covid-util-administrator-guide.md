@@ -148,9 +148,9 @@ name UPLOAD_AREA_NAME
 To create an upload area with different permissions, you specify the `-p` flag as follows:
 
 ```
-covid-util create UPLOAD_AREA_NAME -p {u,ud,ux,udx}
+covid-util create UPLOAD_AREA_NAME -p {ux,udx}
 
--p {u,ud,ux,udx}   allowed actions (permissions) on new area. u for
+-p {ux,udx}   allowed actions (permissions) on new area. u for
                      upload, x for delete and d for download. Default is ux
 ```
 
