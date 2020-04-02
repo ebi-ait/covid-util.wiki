@@ -6,6 +6,6 @@ If you are a user looking to upload data, please read the [[covid-util user guid
 
 If you are an administrator, please read the [[covid-util administrator guide]].
 
-If you have any bug reports or feature requests please submit them as an [[issue|https://github.com/ebi-ait/hca-util/issues]].
+If you have any bug reports or feature requests please submit them as an [[issue|https://github.com/ebi-ait/covid-util/issues]].
 
 [[Pull requests|https://github.com/ebi-ait/hca-util/pulls]] are also welcome.
