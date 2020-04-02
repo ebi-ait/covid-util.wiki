@@ -99,7 +99,8 @@ If you would like to control the name of the profile that is created during conf
 For example the following command would create a profile called `admin`:
 
 ```
-$ covid-util config AKIAI44QH8DHBEXAMPLE je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLEKEY --profile admin
+$ covid-util config AKIAI44QH8DHBEXAMPLE je7MtGbClwBF/2Zp9Utk/h3yCo8nvbEXAMPLE
+KEY --profile admin
 Credentials saved.
 Valid credentials
 ```
