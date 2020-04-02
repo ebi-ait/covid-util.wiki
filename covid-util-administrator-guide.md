@@ -261,7 +261,7 @@ This is so that
 
 Hence, this is particularly important for upload areas that contain a large amount of data.
 
-## Downloading files
+### Downloading files
 
 Administrators can download files from a selected upload area using the `download` command. Users are able to download from upload areas that were created with download permissions, i.e. with `d` specified.
 
