@@ -135,7 +135,7 @@ As you can see above, this returns a UUID for that user upload area. **The UUID 
 
 **Depending on the permissions set up for a particular upload area, any user will be able to upload, download and delete data from any area for which they know the UUID. UUIDs are impossible to guess, so as long as a particular area's UUID is not widely distributed it will be secure. It also means that if the user does pass that upload area UUID on to somebody else, that second user will also be able to upload/download/delete from that area as long as they also know the user access credentials.**
 
-## Listing files and created upload areas
+### Listing files and created upload areas
 
 Both users and administrators can view the contents of a selected upload area using the `list` command. This can be done as follows:
 
@@ -166,7 +166,7 @@ The second column in the output refers to what permissions all users have for th
 
 _Tip: the only human-readable way to identify an area is through its name. As an administrator team, you may want to keep a spreadsheet of further details noting the purpose of different upload areas._
 
-## Deleting files and upload areas
+### Deleting files and upload areas
 
 Both administrators and users can delete files from an upload area. For a user to perform file deletions the upload area must have been created with `x` user permissions. Be careful and confident when performing deletions as there are no backups of uploaded data, making retrieval after deletion impossible.
 
