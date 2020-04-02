@@ -129,7 +129,7 @@ Created upload area with UUID c31944a3-483f-47e7-862d-20085a539f51 and
 name UPLOAD_AREA_NAME
 ```
 
-As you can see above, this returns a UUID for that user upload area. **The UUID is used to uniquely identify the area and is the ID that you now need to send to the user.** The upload area name is a human readable label for tracking purposes. 
+As you can see above, this returns a UUID for that user upload area. **The UUID is used to uniquely identify the area and is the ID that you now need to send to the user.** The upload area name is a human readable label for tracking purposes only and cannot be used within the tool. 
 
 **Please note:**
 
