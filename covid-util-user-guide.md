@@ -181,31 +181,6 @@ _* If you change your mind and wish to cancel the upload hit `ctrl` + `c` to can
 
 _* If there are sub-directories within a folder these will be ignored so please ensure all files to be uploaded are within the working directory._
 
-## Downloading files
-
-To download files from your upload area use the `download` command.
-
-To download a single file or list of specified files, use the `download` command with the `-f` flag.
-
-```
-covid-util download -f README
-```
-
-For example:
-
-```
-$ covid-util download -f sample1_R1.fastq.gz
-Downloading...
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz  2845965046 / 2845965046  (100.00%)
-```
-
-To download all files in the selected area, use the `-a` flag with the `delete` command. For example:
-```
-$ covid-util download -a
-Downloading...
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz  2845965046 / 2845965046  (100.00%)
-72ca5e3f-dacf-427a-a8a4-ecf15789006d/some-other-file  11357 / 11357  (100.00%)
-```
 
 ## Deleting files
 
