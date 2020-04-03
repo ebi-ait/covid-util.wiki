@@ -265,17 +265,33 @@ Hence, this is particularly important for upload areas that contain a large amou
 
 Administrators can download files from a selected upload area using the `download` command. Users are able to download from upload areas that were created with download permissions, i.e. with `d` specified.
 
-To download individual files from the area, use the `-f` flag
+To download a single file or a list of specified files from a selected area, use the `download` command with the `-f` flag. You may wish to list all files first to specify file names. It would look something like this:
 
 ```
 $ covid-util select 03b929c3-5e63-440d-9ab8-d48e160fd28c
 Selected 03b929c3-5e63-440d-9ab8-d48e160fd28c
+$ covid-util list 03b929c3-5e63-440d-9ab8-d48e160fd28c
+03b929c3-5e63-440d-9ab8-d48e160fd28c
+03b929c3-5e63-440d-9ab8-d48e160fd28c/sample1_R1.fastq.gz
+03b929c3-5e63-440d-9ab8-d48e160fd28c/sample1_R2.fastq.gz
+2 items
 $ covid-util download -f sample1_R2.fastq.gz
+Downloading...
+03b929c3-5e63-440d-9ab8-d48e160fd28c/sample1_R2.fastq.gz  2845965046 / 2845965046  (100.00%)
 ```
 
-To download all files from the selected area, use the `-a` flag
+To download all files in the selected area, use the `-a` flag with the `download` command. For example:
 
 ```
 $ covid-util download -a
 ```
 
+
+```
+$ covid-util select 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+Selected 72ca5e3f-dacf-427a-a8a4-ecf15789006d
+$ covid-util download -a
+Downloading...
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/sample1_R1.fastq.gz  2845965046 / 2845965046  (100.00%)
+72ca5e3f-dacf-427a-a8a4-ecf15789006d/some-other-file  11357 / 11357  (100.00%)
+```
