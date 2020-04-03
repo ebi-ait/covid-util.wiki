@@ -280,11 +280,7 @@ Downloading...
 03b929c3-5e63-440d-9ab8-d48e160fd28c/sample1_R2.fastq.gz  2845965046 / 2845965046  (100.00%)
 ```
 
-To download all files in the selected area, use the `-a` flag with the `download` command. For example:
-
-```
-$ covid-util download -a
-```
+To download all files in the selected area, use the `-a` flag with the `download` command. It would look something like this:
 
 
 ```
