@@ -13,7 +13,7 @@ To be able to use `covid-util` you will need:
 
     Keep these credentials safe and do not pass them to users who should not have access to upload files or see the files you have uploaded. In particular, do not record these credentials in any public place such as a public Github repository.
 
-If you are missing any of the prerequisites above, please contact **TBD** for guidance. 
+If you are missing any of the prerequisites above, please contact covid-util-users@ebi.ac.uk for guidance. 
 
 ## Installation
 
